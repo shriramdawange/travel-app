@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripFusion - Your AI Travel Companion</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🌍 TripFusion</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#planner">Plan Trip</a></li>
+                <li><a href="#community">Community</a></li>
+            </ul>
+            <button class="btn-primary">Sign In</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Your Journey, Perfectly Planned</h1>
+            <p>AI-powered travel planning that covers flights, stays, food, activities & more</p>
+            <div class="search-box">
+                <input type="text" placeholder="Where do you want to go?" id="destination">
+                <input type="date" id="startDate">
+                <input type="date" id="endDate">
+                <button class="btn-search" onclick="startPlanning()">Plan My Trip</button>
+            </div>
+            <div class="usp-badges">
+                <span class="badge">🤖 AI Concierge</span>
+                <span class="badge">💰 Save up to 40%</span>
+                <span class="badge">🌱 Eco-Friendly</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Everything You Need in One Place</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">✈️</div>
+                    <h3>Flight Booking</h3>
+                    <p>Compare prices, track deals, and book with confidence</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🏨</div>
+                    <h3>Hotels & Stays</h3>
+                    <p>From hostels to luxury resorts, find your perfect stay</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🍽️</div>
+                    <h3>Food Discovery</h3>
+                    <p>Local cuisine & restaurant recommendations</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎭</div>
+                    <h3>Activities</h3>
+                    <p>Tours, events, and unforgettable experiences</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🚗</div>
+                    <h3>Transportation</h3>
+                    <p>Cabs, rentals, and public transport guides</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📅</div>
+                    <h3>Smart Planner</h3>
+                    <p>AI creates your perfect itinerary in seconds</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USPs Section -->
+    <section class="usps">
+        <div class="container">
+            <h2>Why Choose TripFusion?</h2>
+            <div class="usp-list">
+                <div class="usp-item">
+                    <div class="usp-number">1</div>
+                    <div class="usp-content">
+                        <h3>🤖 AI Travel Concierge</h3>
+                        <p>24/7 personal assistant that plans, books, and manages your entire trip</p>
+                    </div>
+                </div>
+                <div class="usp-item">
+                    <div class="usp-number">2</div>
+                    <div class="usp-content">
+                        <h3>💎 Dynamic Smart Bundles</h3>
+                        <p>Save 20-40% with AI-optimized flight + hotel + activity packages</p>
+                    </div>
+                </div>
+                <div class="usp-item">
+                    <div class="usp-number">3</div>
+                    <div class="usp-content">
+                        <h3>📍 Real-Time Local Insights</h3>
+                        <p>Live updates on trending spots, traffic, weather, and events</p>
+                    </div>
+                </div>
+                <div class="usp-item">
+                    <div class="usp-number">4</div>
+                    <div class="usp-content">
+                        <h3>👥 Travel Social Circle</h3>
+                        <p>Connect with travelers, share itineraries, join group trips</p>
+                    </div>
+                </div>
+                <div class="usp-item">
+                    <div class="usp-number">5</div>
+                    <div class="usp-content">
+                        <h3>🌱 Carbon-Footprint Aware</h3>
+                        <p>See environmental impact and choose greener alternatives</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Planner Demo -->
+    <section id="planner" class="planner-demo">
+        <div class="container">
+            <h2>AI Trip Planner</h2>
+            <div class="planner-interface">
+                <div class="planner-form">
+                    <h3>Tell us about your trip</h3>
+                    <input type="text" placeholder="Destination" id="planDestination">
+                    <input type="number" placeholder="Budget (USD)" id="budget">
+                    <select id="travelStyle">
+                        <option>Adventure</option>
+                        <option>Relaxation</option>
+                        <option>Cultural</option>
+                        <option>Food & Wine</option>
+                        <option>Family</option>
+                    </select>
+                    <input type="number" placeholder="Days" id="days" min="1" max="30">
+                    <button class="btn-primary" onclick="generateItinerary()">Generate Itinerary</button>
+                </div>
+                <div class="planner-output" id="itineraryOutput">
+                    <div class="placeholder">
+                        <p>✨ Your AI-generated itinerary will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="community">
+        <div class="container">
+            <h2>Join the Travel Community</h2>
+            <div class="community-grid">
+                <div class="community-card">
+                    <img src="https://via.placeholder.com/300x200/4A90E2/ffffff?text=Paris+Adventure" alt="Trip">
+                    <div class="card-content">
+                        <h4>7 Days in Paris</h4>
+                        <p>by @traveler_jane</p>
+                        <div class="stats">
+                            <span>❤️ 234</span>
+                            <span>💬 45</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="community-card">
+                    <img src="https://via.placeholder.com/300x200/50C878/ffffff?text=Bali+Escape" alt="Trip">
+                    <div class="card-content">
+                        <h4>Bali on a Budget</h4>
+                        <p>by @backpacker_mike</p>
+                        <div class="stats">
+                            <span>❤️ 189</span>
+                            <span>💬 32</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="community-card">
+                    <img src="https://via.placeholder.com/300x200/FF6B6B/ffffff?text=Tokyo+Food+Tour" alt="Trip">
+                    <div class="card-content">
+                        <h4>Tokyo Food Tour</h4>
+                        <p>by @foodie_sam</p>
+                        <div class="stats">
+                            <span>❤️ 412</span>
+                            <span>💬 78</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>TripFusion</h4>
+                    <p>Your AI-powered travel companion</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li>Flights</li>
+                        <li>Hotels</li>
+                        <li>Activities</li>
+                        <li>Food</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li>About</li>
+                        <li>Careers</li>
+                        <li>Contact</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li>Twitter</li>
+                        <li>Instagram</li>
+                        <li>Facebook</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TripFusion. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
